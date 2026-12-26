@@ -195,7 +195,7 @@ export const themeConfig = {
       arch: ['Client', 'FastAPI', 'Auth', 'SQL DB'],
       variant: 'shopkart',
       badge: 'E-commerce REST API',
-      href: 'https://github.com/surendrakummukuri',
+      href: 'https://github.com/surendrakummukuri/shopkart',
     },
     {
       id: 'pa-ai',
@@ -208,7 +208,7 @@ export const themeConfig = {
       arch: ['Web UI', 'FastAPI', 'AI logic', 'Telegram'],
       variant: 'paai',
       badge: 'Web UI + Telegram Bot',
-      href: 'https://github.com/surendrakummukuri',
+      href: 'https://github.com/surendrakummukuri/pa-ai',
     },
     {
       id: 'resume-builder',
@@ -221,7 +221,7 @@ export const themeConfig = {
       arch: ['Form', 'Alpine.js', 'FastAPI', 'PDF'],
       variant: 'resume',
       badge: 'Live Form → PDF',
-      href: 'https://github.com/surendrakummukuri',
+      href: 'https://github.com/surendrakummukuri/resume-builder',
     },
   ] as ProjectCardItem[],
   skills: [

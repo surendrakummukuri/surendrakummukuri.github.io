@@ -12,10 +12,25 @@ interface ProjectWorkspaceModalProps {
   onClose: () => void;
 }
 
-const DEMO_TABS: { id: DemoProjectId; label: string; tagline: string }[] = [
-  { id: 'shopkart', label: 'ShopKart', tagline: 'E-commerce Storefront & REST API' },
-  { id: 'pa-ai', label: 'PA AI', tagline: 'Personal Assistant & Telegram Mirror' },
-  { id: 'resume-builder', label: 'Resume Builder', tagline: 'Live Form-to-PDF Builder' },
+const DEMO_TABS: { id: DemoProjectId; label: string; tagline: string; repoUrl: string }[] = [
+  {
+    id: 'shopkart',
+    label: 'ShopKart',
+    tagline: 'E-commerce Storefront & REST API',
+    repoUrl: 'https://github.com/surendrakummukuri/shopkart',
+  },
+  {
+    id: 'pa-ai',
+    label: 'PA AI',
+    tagline: 'Personal Assistant & Telegram Mirror',
+    repoUrl: 'https://github.com/surendrakummukuri/pa-ai',
+  },
+  {
+    id: 'resume-builder',
+    label: 'Resume Builder',
+    tagline: 'Live Form-to-PDF Builder',
+    repoUrl: 'https://github.com/surendrakummukuri/resume-builder',
+  },
 ];
 
 export function ProjectWorkspaceModal({
@@ -78,12 +93,12 @@ export function ProjectWorkspaceModal({
 
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/surendrakummukuri"
+              href={currentTab.repoUrl}
               target="_blank"
               rel="noreferrer"
               className="hidden items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-slate-200 transition hover:bg-white/10 sm:inline-flex"
             >
-              <span>GitHub</span>
+              <span>View Repo</span>
               <ExternalLink size={12} />
             </a>
             <button
