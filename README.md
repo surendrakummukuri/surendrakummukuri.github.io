@@ -29,6 +29,6 @@ npm run build
 
 This repo includes `.github/workflows/deploy.yml` and `vite.config.ts` (`base: './'`).
 
-1. Push this repo to `https://github.com/surendrakummukuri/portfolio.git` on branch `main`.
+1. Push this repo to `https://github.com/surendrakummukuri/surendrakummukuri.github.io.git` on branch `main`.
 2. In GitHub: **Settings → Pages → Source → GitHub Actions**.
-3. Every push to `main` automatically builds and publishes to `https://surendrakummukuri.github.io/portfolio/`.
+3. Every push to `main` automatically builds and publishes to `https://surendrakummukuri.github.io/`.
