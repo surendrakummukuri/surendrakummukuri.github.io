@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Hero Dark Editorial Tokens */
+  --bg-hero: #0d121f;
+  --bg-hero-surface: #141b2d;
+  --border-hero: rgba(255, 255, 255, 0.09);
+
+  /* About Sky-Blue Editorial Tokens */
+  --bg-about: #8fc0ef;
+  --bg-about-deep: #6ea7e3;
+  --bg-arch: #0e63dc;
+
+  /* Ink & Contrast Tokens */
+  --ink-light: #f4f7fb;
+  --ink-muted: #92a0b8;
+  --ink-dark: #0e1726;
+  --ink-slate: #22354f;
+
+  /* Brand Accent Tokens */
+  --accent-blue: #3b82f6;
+  --accent-sky: #9ecbff;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-hero);
+    color: var(--ink-light);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-hero);
+    color: var(--ink-light);
+  }
+}
+
+/* Subtle editorial film grain */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.28;
+}
+
+/* Smooth infinite marquee for hero preview cards */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.hero-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* About sky-blue atmospheric backdrop */
+.about-sky-surface {
+  background:
+    radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 82% 20%, rgba(196, 226, 255, 0.45) 0%, transparent 52%),
+    linear-gradient(135deg, #98c7f3 0%, var(--bg-about) 46%, var(--bg-about-deep) 100%);
+}
+
+/* Hero deep navy spotlight backdrop */
+.hero-navy-surface {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(30, 58, 118, 0.34) 0%, transparent 54%),
+    radial-gradient(circle at 12% 84%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+    linear-gradient(180deg, #0b101c 0%, var(--bg-hero) 55%, #0c1220 100%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b101c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24324d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}
+
+/* Clean PDF export for the interactive Resume Builder */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+  }
+  #printable-resume {
+    position: fixed !important;
+    inset: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+}
