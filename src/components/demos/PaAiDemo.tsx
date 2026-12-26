@@ -206,10 +206,10 @@ export function PaAiDemo() {
       contents.push({ role: 'user', parts: [{ text }] });
 
       const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({
             system_instruction: { parts: [{ text: systemPrompt }] },
             contents,
@@ -222,7 +222,7 @@ export function PaAiDemo() {
       const data = await resp.json();
       const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (typeof out === 'string' && out.trim()) {
-        return { reply: out.trim(), provider: 'gemini-2.5-flash' };
+        return { reply: out.trim(), provider: 'gemini-flash-latest' };
       }
       return null;
     } catch {
